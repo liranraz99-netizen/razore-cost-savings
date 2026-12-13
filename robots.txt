@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
-Sitemap: https://liranraz99-netizen.github.io/razore-cost-savings/sitemap.xml
-Sitemap: https://liranraz99-netizen.github.io/razore-cost-savings/image-sitemap.xml
+Sitemap: https://saveng.co.il/sitemap.xml
+Sitemap: https://saveng.co.il/image-sitemap.xml
