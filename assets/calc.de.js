@@ -1,0 +1,6 @@
+(function(){var f=document.getElementById('calc-form');if(!f)return;var o=document.getElementById('calc-out');
+function fmt(n){return '<bdi>'+Math.round(n).toLocaleString('de-DE')+' ₪</bdi>';}
+f.addEventListener('submit',function(ev){ev.preventDefault();var v=parseFloat(String(document.getElementById('c-cost').value).replace(/[^\d.]/g,''));var s=document.getElementById('c-stage').value;
+if(!v||v<=0){o.innerHTML='<p>Bitte geben Sie die geschätzten Ausführungskosten als Zahl ein.</p>';return;}
+if(s==='build'){o.innerHTML='<p>In der Ausführungsphase ist das Potenzial für Value Engineering geringer. Projektmanager in Israel reservieren in der Regel 7\u201310\u00a0% für Abweichungen (Technion-Studie für das Ministerium für Bauwesen und Wohnen):</p><p class="big">'+'zwischen '+fmt(v*0.07)+' und '+fmt(v*0.10)+'</p><p>Das ist das Budget, das Kostenkontrolle und Abweichungsmanagement helfen zu steuern. Es handelt sich nicht um eine garantierte Einsparung.</p>';return;}
+o.innerHTML='<p>Referenzspanne von 3\u20135\u00a0% gemäß der Schätzung des amerikanischen <bdi>GAO</bdi>. In <bdi>FHWA</bdi>-Daten für die Jahre 2021\u20132022 wurden ca. 3\u20134\u00a0% gemessen. Für Ihr Projekt:</p><p class="big">'+'zwischen '+fmt(v*0.03)+' und '+fmt(v*0.05)+'</p><p>Einsparpotenzial von bis zu ca. 5\u00a0%, abhängig vom Projekt. Die Spanne stellt keine Zusage dar.</p>';});})();

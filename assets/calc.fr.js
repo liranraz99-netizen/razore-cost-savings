@@ -1,0 +1,6 @@
+(function(){var f=document.getElementById('calc-form');if(!f)return;var o=document.getElementById('calc-out');
+function fmt(n){return '<bdi>'+Math.round(n).toLocaleString('fr-FR')+' ₪</bdi>';}
+f.addEventListener('submit',function(ev){ev.preventDefault();var v=parseFloat(String(document.getElementById('c-cost').value).replace(/[^\d.]/g,''));var s=document.getElementById('c-stage').value;
+if(!v||v<=0){o.innerHTML='<p>Veuillez saisir un coût d\'exécution estimé en chiffres.</p>';return;}
+if(s==='build'){o.innerHTML='<p>En phase d\'exécution, le potentiel d\'ingénierie de la valeur est plus limité. Les chefs de projet en Israël réservent généralement 7 %–10 % pour les imprévus (étude du Technion pour le ministère de la Construction et du Logement) :</p><p class="big">'+'Entre '+fmt(v*0.07)+' et '+fmt(v*0.10)+'</p><p>C\'est le budget que le contrôle des comptes et la gestion des imprévus aide à maîtriser. Il ne s\'agit pas d\'une économie garantie.</p>';return;}
+o.innerHTML='<p>Plage de référence de 3 %–5 % selon l\'estimation du <bdi>GAO</bdi> américain. Les données <bdi>FHWA</bdi> pour 2021–2022 indiquent environ 3 %–4 %. Pour votre projet :</p><p class="big">'+'Entre '+fmt(v*0.03)+' et '+fmt(v*0.05)+'</p><p>Potentiel d\'économies jusqu\'à environ 5 %, selon le projet. Cette plage ne constitue pas un engagement.</p>';});})();

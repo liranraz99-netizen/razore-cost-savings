@@ -1,0 +1,6 @@
+(function(){var f=document.getElementById('calc-form');if(!f)return;var o=document.getElementById('calc-out');
+function fmt(n){return '<bdi>'+Math.round(n).toLocaleString('en-US')+' ₪</bdi>';}
+f.addEventListener('submit',function(ev){ev.preventDefault();var v=parseFloat(String(document.getElementById('c-cost').value).replace(/[^\d.]/g,''));var s=document.getElementById('c-stage').value;
+if(!v||v<=0){o.innerHTML='<p>Please enter an estimated construction cost as a number.</p>';return;}
+if(s==='build'){o.innerHTML='<p>At the construction stage, the potential for value engineering is more limited. Project managers in Israel typically reserve 7%–10% for overruns (Technion research for the Ministry of Construction and Housing):</p><p class="big">'+'Between '+fmt(v*0.07)+' and '+fmt(v*0.10)+'</p><p>This is the budget that cost control and overrun management helps keep in check. This is not a guaranteed saving.</p>';return;}
+o.innerHTML='<p>A reference range of 3%–5% based on the U.S. <bdi>GAO</bdi> estimate. <bdi>FHWA</bdi> data for 2021–2022 measured approximately 3%–4%. For your project:</p><p class="big">'+'Between '+fmt(v*0.03)+' and '+fmt(v*0.05)+'</p><p>Potential saving of up to approximately 5%, depending on the project. The range is not a commitment.</p>';});})();
